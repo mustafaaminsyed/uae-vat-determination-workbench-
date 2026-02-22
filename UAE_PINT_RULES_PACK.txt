@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "name": "UAE PINT-AE VAT Determination & Validation Rules",
+    "version": "1.0.0",
+    "jurisdiction": "AE",
+    "currencyDefault": "AED",
+    "assumptions": {
+      "standardRatePercent": 5,
+      "vatRoundingDecimals": 2,
+      "amountTolerance": 0.01
+    },
+    "vatCategoryCodes": {
+      "STANDARD": "S",
+      "ZERO": "Z",
+      "EXEMPT": "E",
+      "OUT_OF_SCOPE": "O",
+      "REVERSE_CHARGE": "AE",
+      "ADDITIONAL_STANDARD_VAT": "Ν"
+    },
+    "exemptionReasonCodes": [
+      "DL8.46.1",
+      "DL8.46.2",
+      "DL8.46.3",
+      "DL8.46.4"
+    ],
+    "notes": [
+      "This rules pack validates PINT-AE declared VAT treatment, internal arithmetic consistency, and supportability based on available payload facts.",
+      "It does not constitute a legal opinion or guarantee of VAT correctness when required facts/evidence are not present in the invoice payload."
+    ]
+  },
+  "schema": {
+    "target": "TaxFactModel",
+    "fields": {
+      "header": [
+        "documentId",
+        "documentType",
+        "supplierCountry",
+        "supplierTRN",
+        "buyerCountry",
+        "buyerTRN",
+        "shipToCountry",
+        "issueDate",
+        "currency"
+      ],
+      "line": [
+        "lineId",
+        "lineNetAmount",
+        "declaredTaxCategoryCode",
+        "declaredTaxPercent",
+        "declaredTaxAmount",
+        "declaredExemptionReasonCode"
+      ]
+    }
+  },
+  "scoring": {
+    "startScore": 100,
+    "deductions": {
+      "CRITICAL": 25,
+      "MAJOR": 10,
+      "MINOR": 3
+    },
+    "confidenceThresholds": {
+      "HIGH": 85,
+      "MEDIUM": 60
+    }
+  },
+  "rules": [
+    {
+      "id": "GEN-001",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "ALWAYS" },
+      "requires": ["declaredTaxCategoryCode"],
+      "validate": {
+        "op": "PRESENT",
+        "field": "declaredTaxCategoryCode"
+      },
+      "message": "Missing Tax Category Code (cbc:ID under ClassifiedTaxCategory). Cannot determine VAT treatment.",
+      "suggestedFix": "Populate line-level ClassifiedTaxCategory/ID with a valid PINT-AE VAT category code."
+    },
+    {
+      "id": "GEN-002",
+      "scope": "LINE",
+      "severity": "MAJOR",
+      "when": { "op": "ALWAYS" },
+      "requires": ["declaredTaxPercent"],
+      "validate": {
+        "op": "IF_PRESENT_THEN_RANGE",
+        "field": "declaredTaxPercent",
+        "min": 0,
+        "max": 100
+      },
+      "message": "Tax percent is invalid (must be 0-100) when provided.",
+      "suggestedFix": "Ensure the VAT percent is numeric and within 0-100."
+    },
+
+    /* =======================
+       STANDARD (S) — UAE 5%
+       ======================= */
+    {
+      "id": "S-001",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "S" },
+      "requires": ["declaredTaxPercent"],
+      "validate": {
+        "op": "EQ_NUM",
+        "field": "declaredTaxPercent",
+        "value": 5
+      },
+      "message": "Standard-rated line must have VAT percent = 5% in UAE.",
+      "suggestedFix": "Set ClassifiedTaxCategory/Percent to 5 for category S."
+    },
+    {
+      "id": "S-002",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "S" },
+      "requires": ["lineNetAmount", "declaredTaxAmount"],
+      "validate": {
+        "op": "AMOUNT_EQUALS_RATE",
+        "baseField": "lineNetAmount",
+        "ratePercent": 5,
+        "amountField": "declaredTaxAmount",
+        "tolerance": 0.01,
+        "roundingDecimals": 2
+      },
+      "message": "Standard-rated VAT amount does not match taxable base × 5% (within tolerance).",
+      "suggestedFix": "Recalculate VAT amount as round(LineNetAmount × 0.05, 2)."
+    },
+    {
+      "id": "S-003",
+      "scope": "LINE",
+      "severity": "MAJOR",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "S" },
+      "requires": ["declaredExemptionReasonCode"],
+      "validate": {
+        "op": "NOT_PRESENT",
+        "field": "declaredExemptionReasonCode"
+      },
+      "message": "Standard-rated line must not carry an exemption reason code.",
+      "suggestedFix": "Remove TaxExemptionReasonCode or change category to E if exempt."
+    },
+
+    /* =======================
+       ZERO (Z) — 0%
+       ======================= */
+    {
+      "id": "Z-001",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "Z" },
+      "requires": ["declaredTaxPercent"],
+      "validate": { "op": "EQ_NUM", "field": "declaredTaxPercent", "value": 0 },
+      "message": "Zero-rated line must have VAT percent = 0%.",
+      "suggestedFix": "Set ClassifiedTaxCategory/Percent to 0 for category Z."
+    },
+    {
+      "id": "Z-002",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "Z" },
+      "requires": ["declaredTaxAmount"],
+      "validate": { "op": "EQ_NUM", "field": "declaredTaxAmount", "value": 0 },
+      "message": "Zero-rated line must have VAT amount = 0.",
+      "suggestedFix": "Set line VAT amount to 0 when category is Z."
+    },
+    {
+      "id": "Z-003",
+      "scope": "DOCUMENT",
+      "severity": "MAJOR",
+      "when": { "op": "DOC_HAS_ANY_LINE_CATEGORY", "value": "Z" },
+      "requires": ["shipToCountry"],
+      "validate": { "op": "PRESENT", "field": "shipToCountry" },
+      "message": "Zero-rated present but Ship-To Country is missing; supportability is reduced (export evidence proxy missing).",
+      "suggestedFix": "Populate Delivery/DeliveryLocation/Address/Country/IdentificationCode where applicable."
+    },
+    {
+      "id": "Z-004",
+      "scope": "DOCUMENT",
+      "severity": "CRITICAL",
+      "when": { "op": "DOC_HAS_ANY_LINE_CATEGORY", "value": "Z" },
+      "requires": ["shipToCountry"],
+      "validate": { "op": "NEQ", "field": "shipToCountry", "value": "AE" },
+      "message": "Zero-rated present but Ship-To Country is AE; this contradicts export-like supportability checks.",
+      "suggestedFix": "Verify treatment; if domestic, use S (5%) or other appropriate category. If export, correct Ship-To details and evidence references."
+    },
+
+    /* =======================
+       EXEMPT (E) — requires exemption reason
+       ======================= */
+    {
+      "id": "E-001",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "E" },
+      "requires": ["declaredTaxPercent"],
+      "validate": { "op": "EQ_NUM", "field": "declaredTaxPercent", "value": 0 },
+      "message": "Exempt line must have VAT percent = 0.",
+      "suggestedFix": "Set ClassifiedTaxCategory/Percent to 0 for category E."
+    },
+    {
+      "id": "E-002",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "E" },
+      "requires": ["declaredTaxAmount"],
+      "validate": { "op": "EQ_NUM", "field": "declaredTaxAmount", "value": 0 },
+      "message": "Exempt line must have VAT amount = 0.",
+      "suggestedFix": "Set VAT amount to 0 for category E."
+    },
+    {
+      "id": "E-003",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "E" },
+      "requires": ["declaredExemptionReasonCode"],
+      "validate": { "op": "IN", "field": "declaredExemptionReasonCode", "values": ["DL8.46.1", "DL8.46.2", "DL8.46.3", "DL8.46.4"] },
+      "message": "Exempt line must include a valid exemption reason code (PINT-AE aligned list).",
+      "suggestedFix": "Populate TaxExemptionReasonCode with a valid value (e.g., DL8.46.1–DL8.46.4)."
+    },
+
+    /* =======================
+       OUT OF SCOPE (O) — 0% and evidence proxy
+       ======================= */
+    {
+      "id": "O-001",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "O" },
+      "requires": ["declaredTaxPercent"],
+      "validate": { "op": "EQ_NUM", "field": "declaredTaxPercent", "value": 0 },
+      "message": "Out-of-scope line must have VAT percent = 0.",
+      "suggestedFix": "Set ClassifiedTaxCategory/Percent to 0 for category O."
+    },
+    {
+      "id": "O-002",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "O" },
+      "requires": ["declaredTaxAmount"],
+      "validate": { "op": "EQ_NUM", "field": "declaredTaxAmount", "value": 0 },
+      "message": "Out-of-scope line must have VAT amount = 0.",
+      "suggestedFix": "Set VAT amount to 0 for category O."
+    },
+    {
+      "id": "O-003",
+      "scope": "DOCUMENT",
+      "severity": "MAJOR",
+      "when": { "op": "DOC_HAS_ANY_LINE_CATEGORY", "value": "O" },
+      "requires": ["shipToCountry", "supplierCountry", "buyerCountry"],
+      "validate": {
+        "op": "OUT_OF_SCOPE_PROXY",
+        "shipToCountryField": "shipToCountry",
+        "supplierCountryField": "supplierCountry",
+        "buyerCountryField": "buyerCountry",
+        "uaeCountryCode": "AE"
+      },
+      "message": "Out-of-scope declared but payload lacks strong outside-scope indicators; supportability is reduced.",
+      "suggestedFix": "Provide outside-scope determinant fields (e.g., non-AE ship-to for goods) or attach evidence references via your workflow."
+    },
+
+    /* =======================
+       REVERSE CHARGE (AE)
+       ======================= */
+    {
+      "id": "AE-001",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "AE" },
+      "requires": ["buyerTRN"],
+      "validate": { "op": "PRESENT", "field": "buyerTRN" },
+      "message": "Reverse charge requires buyer TRN (recipient VAT registration).",
+      "suggestedFix": "Populate buyer PartyTaxScheme/CompanyID (TRN) for reverse charge scenarios."
+    },
+    {
+      "id": "AE-002",
+      "scope": "LINE",
+      "severity": "MAJOR",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "AE" },
+      "requires": ["supplierCountry"],
+      "validate": { "op": "NEQ", "field": "supplierCountry", "value": "AE" },
+      "message": "Reverse charge declared but supplier country is AE; verify if reverse charge is appropriate.",
+      "suggestedFix": "Confirm supplier residency and mechanism; if domestic standard, use S (5%)."
+    },
+    {
+      "id": "AE-003",
+      "scope": "LINE",
+      "severity": "MAJOR",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "AE" },
+      "requires": ["declaredTaxPercent"],
+      "validate": { "op": "IF_PRESENT_THEN_EQ_NUM", "field": "declaredTaxPercent", "value": 5 },
+      "message": "Reverse charge percent (if present) should be 5% in UAE.",
+      "suggestedFix": "Set percent to 5 if your implementation includes it; otherwise omit and rely on internal accounting."
+    },
+    {
+      "id": "AE-004",
+      "scope": "LINE",
+      "severity": "MAJOR",
+      "when": {
+        "op": "AND",
+        "args": [
+          { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "AE" },
+          { "op": "PRESENT", "field": "lineNetAmount" },
+          { "op": "PRESENT", "field": "declaredTaxAmount" }
+        ]
+      },
+      "requires": ["lineNetAmount", "declaredTaxAmount"],
+      "validate": {
+        "op": "AMOUNT_EQUALS_RATE",
+        "baseField": "lineNetAmount",
+        "ratePercent": 5,
+        "amountField": "declaredTaxAmount",
+        "tolerance": 0.01,
+        "roundingDecimals": 2
+      },
+      "message": "Reverse charge VAT amount (if provided) should match base × 5% (within tolerance).",
+      "suggestedFix": "Recalculate self-accounted VAT as round(LineNetAmount × 0.05, 2)."
+    },
+
+    /* =======================
+       ADDITIONAL STANDARD VAT (Ν) — special case
+       ======================= */
+    {
+      "id": "N-001",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "Ν" },
+      "requires": ["declaredTaxPercent"],
+      "validate": { "op": "EQ_NUM", "field": "declaredTaxPercent", "value": 5 },
+      "message": "Additional standard VAT (Ν) must have VAT percent = 5% in UAE.",
+      "suggestedFix": "Set percent to 5 for category Ν."
+    },
+    {
+      "id": "N-002",
+      "scope": "LINE",
+      "severity": "CRITICAL",
+      "when": { "op": "EQ", "field": "declaredTaxCategoryCode", "value": "Ν" },
+      "requires": ["declaredTaxAmount"],
+      "validate": { "op": "PRESENT", "field": "declaredTaxAmount" },
+      "message": "Additional standard VAT (Ν) must include a VAT amount.",
+      "suggestedFix": "Populate VAT amount for category Ν."
+    },
+    {
+      "id": "N-003",
+      "scope": "DOCUMENT",
+      "severity": "MINOR",
+      "when": { "op": "DOC_HAS_ANY_LINE_CATEGORY", "value": "Ν" },
+      "requires": [],
+      "validate": { "op": "ALWAYS_PASS" },
+      "message": "Category Ν indicates additional VAT on a base not included in totals; reconcile totals carefully (do not hard-fail on base mismatches without jurisdiction rule confirmation).",
+      "suggestedFix": "Treat Ν as an additional VAT component; handle reconciliation logic separately."
+    }
+  ]
+}

@@ -3,4 +3,13 @@ export { parseTaxFacts, detectDocumentType } from "@/src/features/vat-determinat
 export { runVatDetermination, runVatDeterminationFromFacts, evaluateSufficiency, classifyScenario } from "@/src/features/vat-determination/engine";
 export { generateScenarioRows, toCsv } from "@/src/features/vat-determination/csv-generator";
 export { parseScenarioCsv } from "@/src/features/vat-determination/csv-ingest";
+export {
+  buildCombinedTemplate,
+  buildHeaderTemplate,
+  buildLineTemplate,
+  mergeHeaderLineCsv,
+  parseCsvRows,
+  splitCsvLine,
+  validateCsvSchema,
+} from "@/src/features/vat-determination/csv-schema";
 export { adaptWorkbenchResponse, adaptLineResults, hasLineResults } from "@/src/features/vat-determination/ui-adapter";

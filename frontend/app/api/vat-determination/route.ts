@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
-import { parseScenarioCsv, parseTaxFacts, runVatDetermination, runVatDeterminationFromFacts } from "@/src/features/vat-determination";
+import {
+  parseScenarioCsv,
+  parseTaxFacts,
+  runVatDetermination,
+  runVatDeterminationFromFacts,
+  validateCsvSchema,
+} from "@/src/features/vat-determination";
 import type { TaxFactModel, VatWorkbenchResponse, VatWorkbenchResult } from "@/src/features/vat-determination";
 
 export const runtime = "nodejs";
@@ -24,7 +30,7 @@ export async function POST(req: Request) {
     }
 
     if (!allFiles.length) {
-      return NextResponse.json({ error: "At least one XML file is required." }, { status: 400 });
+      return NextResponse.json({ error: "At least one XML or CSV file is required." }, { status: 400 });
     }
 
     const parsed: TaxFactModel[] = [];
@@ -40,9 +46,29 @@ export async function POST(req: Request) {
 
       const isCsv = file.name.toLowerCase().endsWith(".csv");
       if (isCsv) {
+        const validation = validateCsvSchema(text, "combined");
+        if (validation.missingColumns.length || validation.rowIssues.length || validation.duplicateKeys.length) {
+          const parts: string[] = [];
+          if (validation.missingColumns.length) {
+            parts.push(`Missing columns: ${validation.missingColumns.join(", ")}`);
+          }
+          if (validation.duplicateKeys.length) {
+            parts.push(`Duplicate keys: ${validation.duplicateKeys.slice(0, 5).join(", ")}`);
+          }
+          if (validation.rowIssues.length) {
+            const sample = validation.rowIssues
+              .slice(0, 5)
+              .map((issue) => `r${issue.row}:${issue.field} ${issue.message}`)
+              .join("; ");
+            parts.push(`Row issues: ${sample}`);
+          }
+          errors.push({ sourceFile: file.name, error: parts.join(" | ") });
+          continue;
+        }
+
         const csvDocs = parseScenarioCsv(file.name, text);
         if (!csvDocs.length) {
-          errors.push({ sourceFile: file.name, error: "CSV contains no valid scenario rows." });
+          errors.push({ sourceFile: file.name, error: "CSV contains no valid records." });
           continue;
         }
         for (const csvDoc of csvDocs) {

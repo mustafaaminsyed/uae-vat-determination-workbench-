@@ -160,11 +160,19 @@ export interface UiWorkbenchResult {
 export interface CsvScenarioRow {
   document_id: string;
   document_type: "invoice" | "creditnote";
+  invoice_date: string;
+  due_date: string;
   supplier_country: string;
   supplier_trn: string;
   buyer_country: string;
   buyer_trn: string;
   ship_to_country: string;
+  delivery_location: string;
+  payment_terms: string;
+  supply_type_hint: "goods" | "services";
+  line_id: string;
+  line_description: string;
+  currency_code: string;
   supply_type: "goods" | "services";
   tax_category_code: string;
   tax_exemption_code: string;

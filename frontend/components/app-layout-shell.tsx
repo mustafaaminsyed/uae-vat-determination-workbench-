@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, FileSpreadsheet, FlaskConical, Settings, Scale, Upload, WandSparkles } from "lucide-react";
+import { BarChart3, BookOpenCheck, FileSpreadsheet, FlaskConical, Settings, Scale, Upload, WandSparkles } from "lucide-react";
 import { LogoMark } from "@/components/logo-mark";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -14,6 +14,7 @@ const items = [
   { href: "/app/upload", label: "Upload", icon: Upload },
   { href: "/app/matching", label: "Matching", icon: WandSparkles },
   { href: "/app/vat-determination", label: "VAT Determination", icon: Scale },
+  { href: "/app/validation-guide", label: "Validation Guide", icon: BookOpenCheck },
   { href: "/app/sample-generator", label: "Sample Generator", icon: FlaskConical },
   { href: "/app/settings", label: "Settings", icon: Settings },
 ];
