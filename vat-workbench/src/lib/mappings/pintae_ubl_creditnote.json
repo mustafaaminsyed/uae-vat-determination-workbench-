@@ -1,0 +1,17 @@
+{
+  "documentId": ["cbc:ID"],
+  "issueDate": ["cbc:IssueDate"],
+  "dueDate": ["cbc:DueDate"],
+  "supplierCountry": [
+    "cac:AccountingSupplierParty.cac:Party.cac:PostalAddress.cac:Country.cbc:IdentificationCode"
+  ],
+  "supplierTrn": ["cac:AccountingSupplierParty.cac:Party.cac:PartyTaxScheme.cbc:CompanyID"],
+  "buyerCountry": ["cac:AccountingCustomerParty.cac:Party.cac:PostalAddress.cac:Country.cbc:IdentificationCode"],
+  "buyerTrn": ["cac:AccountingCustomerParty.cac:Party.cac:PartyTaxScheme.cbc:CompanyID"],
+  "shipToCountry": [
+    "cac:Delivery.cac:DeliveryLocation.cac:Address.cac:Country.cbc:IdentificationCode",
+    "cac:AccountingCustomerParty.cac:Party.cac:PostalAddress.cac:Country.cbc:IdentificationCode"
+  ],
+  "paymentTerms": ["cac:PaymentTerms.cbc:Note"],
+  "linePath": "cac:CreditNoteLine"
+}

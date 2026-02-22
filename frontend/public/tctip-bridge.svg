@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#F3F8FF"/>
+    </linearGradient>
+    <linearGradient id="leftFlow" x1="160" y1="390" x2="800" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#083A66"/>
+    </linearGradient>
+    <linearGradient id="rightFlow" x1="800" y1="390" x2="1440" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0891B2"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="760" fill="url(#bg)"/>
+
+  <text x="800" y="100" text-anchor="middle" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="700">
+    UAE Core Tax Intelligence Platform
+  </text>
+  <text x="800" y="155" text-anchor="middle" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="38">
+    Bridging the Gap Between e-Invoicing and Open Finance
+  </text>
+
+  <path d="M120 390 C290 250, 470 250, 640 390 C470 530, 290 530, 120 390Z" fill="url(#leftFlow)" opacity="0.96"/>
+  <path d="M1480 390 C1310 250, 1130 250, 960 390 C1130 530, 1310 530, 1480 390Z" fill="url(#rightFlow)" opacity="0.96"/>
+  <rect x="640" y="360" width="320" height="60" rx="30" fill="#0B1F38"/>
+
+  <g transform="translate(740,285)">
+    <path d="M60 0 L120 22 V70 C120 106 94 139 60 152 C26 139 0 106 0 70 V22 L60 0Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="4"/>
+    <path d="M34 75 L52 93 L89 56" stroke="#0EA5E9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="250" y="620" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="600">INVOICE DATA</text>
+  <text x="730" y="620" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="600">COMPLIANCE</text>
+  <text x="1120" y="620" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="600">BANK DATA</text>
+
+  <text x="800" y="705" text-anchor="middle" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="40" letter-spacing="3">
+    SETTLEMENT INTELLIGENCE FOR THE UAE DIGITAL ECONOMY
+  </text>
+</svg>

@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 33% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --border: 214 31% 91%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --primary: 222 47% 11%;
+  --primary-foreground: 210 40% 98%;
+}
+
+.dark {
+  --background: 222 47% 8%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+  --border: 217 33% 18%;
+  --muted: 217 33% 14%;
+  --muted-foreground: 215 20% 70%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222 47% 11%;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+.hero-band {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(45, 212, 191, 0.15), transparent 36%),
+    radial-gradient(circle at 80% 0%, rgba(99, 102, 241, 0.15), transparent 34%);
+}

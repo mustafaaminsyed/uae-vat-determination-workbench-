@@ -1,0 +1,9 @@
+transaction_id,booked_date,amount,currency,direction,counterparty_name,counterparty_iban,reference,raw_description
+TXN-20240116-001,2024-01-16,5250.00,AED,CREDIT,Gulf Supplies LLC,AE070331234567890123456,INV-2024-001,Payment for invoice INV-2024-001
+TXN-20240122-002,2024-01-22,12500.00,AED,CREDIT,Emirates Tech Solutions,AE070331111111111111111,REF-ETS-020,Settlement REF-ETS-020 cleared
+TXN-20240205-003,2024-02-05,500.00,AED,CREDIT,Dubai Logistics Co,AE070331222222222222222,,Partial payment from Dubai Logistics Co
+TXN-20240212-004,2024-02-12,30000.00,AED,CREDIT,Al Baraka Trading,,REF-ABT-2024,Wire transfer REF-ABT-2024 received
+TXN-20240215-005,2024-02-15,200.00,AED,DEBIT,Bank Fees Dept,,,Monthly service charge SVCFEE-FEB
+TXN-20240301-006,2024-03-01,1800.00,AED,CREDIT,Swift Services,AE070331333333333333333,REF-SS-015,Supplier payment REF-SS-015
+TXN-20240310-007,2024-03-10,5000.00,AED,CREDIT,Random Corp,,TXN-UNMATCHED-REF,No matching invoice for this payment
+TXN-20240310-008,2024-03-03,9999.99,AED,CREDIT,Horizon Goods,AE070331444444444444444,REF-HG-999,Horizon Goods settlement REF-HG-999

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAE Core Tax Intelligence Platform (TCTIP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              slatebg: "#f6f8fc",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-slatebg text-slate-900 antialiased">
+    <div id="publicShell" class="min-h-screen">
+      <header class="border-b border-slate-200 bg-white">
+        <div class="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <a data-route href="/" class="text-sm font-semibold tracking-tight">UAE Core Tax Intelligence Platform (TCTIP)</a>
+          <nav class="flex items-center gap-5 text-sm text-slate-600">
+            <a data-route href="/privacy" class="hover:text-slate-900">Privacy</a>
+            <a data-route href="/terms" class="hover:text-slate-900">Terms</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="publicViewLanding" class="mx-auto max-w-6xl px-6 py-16 lg:py-20 space-y-24">
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div class="space-y-6">
+            <p class="text-xs uppercase tracking-[0.24em] text-slate-500">UAE Core Tax Intelligence Platform: AI-Driven Embedded Compliance</p>
+            <h1 class="text-4xl lg:text-5xl font-semibold tracking-tight leading-tight">Settlement Intelligence for the UAE eInvoicing Era</h1>
+            <p class="text-lg text-slate-600">Know exactly which invoices are paid, unpaid, or at risk — automatically.</p>
+            <p class="text-base text-slate-600">TCTIP gives finance, credit, and compliance teams a real-time settlement truth layer by connecting invoice events, bank credits, and AI confidence scoring into one operational system.</p>
+            <div class="flex flex-wrap gap-3">
+              <button id="landingCta" class="rounded-xl bg-slate-900 text-white px-6 py-3 text-sm font-medium hover:bg-slate-800">Request Pilot Access</button>
+              <a data-route href="/app/dashboard" class="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Open Platform</a>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <p class="text-sm font-medium text-slate-500 mb-4">Settlement Flow</p>
+            <div class="grid grid-cols-3 gap-3 items-center text-center">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-4">
+                <p class="text-xs text-slate-500">1</p>
+                <p class="text-sm font-semibold">Invoice</p>
+              </div>
+              <div class="text-slate-400 text-xl">→</div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-4">
+                <p class="text-xs text-slate-500">2</p>
+                <p class="text-sm font-semibold">Bank Credit</p>
+              </div>
+              <div></div>
+              <div class="text-slate-400 text-xl">↓</div>
+              <div></div>
+              <div class="col-span-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-4">
+                <p class="text-xs text-emerald-700">3</p>
+                <p class="text-sm font-semibold text-emerald-800">Matched Status</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 lg:p-7">
+            <p class="text-xs uppercase tracking-wide text-slate-500">The Problem</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight">The settlement blind spot after invoicing</h2>
+            <p class="mt-3 text-slate-600">Businesses can issue compliant invoices but still lack certainty on what was actually paid. Disconnected ERP records, inconsistent bank references, and fragmented reconciliation workflows create operational and compliance risk.</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600 list-disc pl-5">
+              <li>Collections teams cannot confidently prioritize follow-ups.</li>
+              <li>Finance reports show invoice issuance, not cash realization.</li>
+              <li>Credit and treasury decisions are made on delayed, incomplete data.</li>
+            </ul>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 lg:p-7">
+            <p class="text-xs uppercase tracking-wide text-slate-500">The Solution</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight">Embedded compliance + settlement intelligence in one platform</h2>
+            <p class="mt-3 text-slate-600">TCTIP ingests invoice and bank data, applies AI-assisted matching logic, and publishes payment status with confidence and traceability for every invoice.</p>
+            <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <p class="text-xs text-slate-500 mb-3">Value Infographic</p>
+              <div class="grid grid-cols-1 gap-3">
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="rounded-lg border border-slate-200 bg-white p-3">
+                    <p class="text-[11px] uppercase tracking-wide text-slate-500">Input</p>
+                    <p class="mt-1 text-sm font-semibold">eInvoices + Bank Credits</p>
+                  </div>
+                  <div class="rounded-lg border border-slate-200 bg-white p-3">
+                    <p class="text-[11px] uppercase tracking-wide text-slate-500">AI Core</p>
+                    <p class="mt-1 text-sm font-semibold">Smart Matching + Risk Signals</p>
+                  </div>
+                  <div class="rounded-lg border border-slate-200 bg-white p-3">
+                    <p class="text-[11px] uppercase tracking-wide text-slate-500">Output</p>
+                    <p class="mt-1 text-sm font-semibold">Paid / Unpaid / At-Risk</p>
+                  </div>
+                </div>
+                <div class="rounded-lg border border-slate-200 bg-white p-3">
+                  <p class="text-[11px] uppercase tracking-wide text-slate-500">Business Value Layer</p>
+                  <div class="mt-2 grid grid-cols-1 md:grid-cols-3 gap-2 text-sm">
+                    <div class="rounded border border-slate-200 bg-slate-50 p-2">Faster collections actions</div>
+                    <div class="rounded border border-slate-200 bg-slate-50 p-2">Audit-grade settlement evidence</div>
+                    <div class="rounded border border-slate-200 bg-slate-50 p-2">Higher quality credit/cashflow intelligence</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="space-y-5">
+          <h2 class="text-2xl font-semibold tracking-tight">Outcomes</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 class="font-semibold">Know what’s paid</h3>
+              <p class="mt-2 text-sm text-slate-600">Instantly classify paid, partial, and unpaid invoices with auditable evidence.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 class="font-semibold">Reduce DSO</h3>
+              <p class="mt-2 text-sm text-slate-600">Act faster on at-risk receivables with real-time settlement visibility.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 class="font-semibold">Build credit-grade cashflow data</h3>
+              <p class="mt-2 text-sm text-slate-600">Create a reliable payment history layer for underwriting and treasury planning.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-5">
+          <h2 class="text-2xl font-semibold tracking-tight">How it works</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <p class="text-xs text-slate-500">Step 1</p>
+              <h3 class="mt-2 font-semibold">Ingest</h3>
+              <p class="mt-2 text-sm text-slate-600">Load invoice records and bank transaction feeds securely.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <p class="text-xs text-slate-500">Step 2</p>
+              <h3 class="mt-2 font-semibold">Match</h3>
+              <p class="mt-2 text-sm text-slate-600">Apply multi-signal matching across amount, references, counterparties, and timing.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <p class="text-xs text-slate-500">Step 3</p>
+              <h3 class="mt-2 font-semibold">Operationalize</h3>
+              <p class="mt-2 text-sm text-slate-600">Surface payment status, confidence, and exceptions in one operating dashboard.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-5">
+          <h2 class="text-2xl font-semibold tracking-tight">Compatibility</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="rounded-xl border border-slate-200 bg-white p-4 text-center text-sm font-semibold">PINT-AE</div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 text-center text-sm font-semibold">Peppol</div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 text-center text-sm font-semibold">Open Finance</div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 text-center text-sm font-semibold">ERP systems</div>
+          </div>
+        </section>
+
+        <section class="space-y-5">
+          <h2 class="text-2xl font-semibold tracking-tight">Screenshots</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5">
+              <p class="text-sm font-medium text-slate-500 mb-3">Dashboard</p>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                  <div class="h-14 rounded bg-white border border-slate-200"></div>
+                  <div class="h-14 rounded bg-white border border-slate-200"></div>
+                  <div class="h-14 rounded bg-white border border-slate-200"></div>
+                </div>
+                <div class="h-32 rounded bg-white border border-slate-200"></div>
+              </div>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5">
+              <p class="text-sm font-medium text-slate-500 mb-3">Invoice Detail</p>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div class="h-6 w-40 rounded bg-white border border-slate-200 mb-3"></div>
+                <div class="space-y-2">
+                  <div class="h-5 rounded bg-white border border-slate-200"></div>
+                  <div class="h-5 rounded bg-white border border-slate-200"></div>
+                  <div class="h-5 rounded bg-white border border-slate-200"></div>
+                  <div class="h-20 rounded bg-white border border-slate-200"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+          <h2 class="text-3xl font-semibold tracking-tight">Deploy settlement intelligence before mandate pressure hits</h2>
+          <p class="mt-3 text-slate-600 max-w-2xl mx-auto">Give finance, collections, credit, and compliance teams a single source of truth for invoice settlement in the UAE eInvoicing transition.</p>
+          <div class="mt-6">
+            <button class="rounded-xl bg-slate-900 text-white px-7 py-3 text-sm font-medium hover:bg-slate-800">Request Pilot Access</button>
+          </div>
+        </section>
+      </main>
+
+      <main id="publicViewPrivacy" class="hidden mx-auto max-w-4xl px-6 py-16 space-y-4">
+        <h2 class="text-3xl font-semibold tracking-tight">Privacy Policy</h2>
+        <p class="text-slate-600">UAE Core Tax Intelligence Platform (TCTIP) processes invoice and banking data strictly for reconciliation and settlement tracking. Access should be limited to authorized finance operators.</p>
+        <p class="text-slate-600">Uploaded files and derived status data must be handled according to your internal retention and compliance policies.</p>
+      </main>
+
+      <main id="publicViewTerms" class="hidden mx-auto max-w-4xl px-6 py-16 space-y-4">
+        <h2 class="text-3xl font-semibold tracking-tight">Terms of Use</h2>
+        <p class="text-slate-600">Use this application only for authorized business operations. You are responsible for data quality, legal compliance, and access control.</p>
+        <p class="text-slate-600">The matching engine provides operational recommendations and should be reviewed before critical settlement decisions.</p>
+      </main>
+    </div>
+
+    <div id="appShell" class="hidden min-h-screen flex">
+      <aside class="w-72 border-r border-slate-200 bg-white p-6 flex flex-col gap-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.24em] text-slate-500">UAE Core Tax Intelligence Platform</p>
+          <h1 class="mt-2 text-2xl font-semibold tracking-tight">TCTIP</h1>
+        </div>
+
+        <nav class="space-y-2">
+          <a data-route href="/app/dashboard" class="app-nav-item block w-full text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition bg-white text-slate-600 border-slate-200 hover:border-slate-300">Dashboard</a>
+          <a data-route href="/app/invoices" class="app-nav-item block w-full text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition bg-white text-slate-600 border-slate-200 hover:border-slate-300">Invoices</a>
+          <a data-route href="/app/upload" class="app-nav-item block w-full text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition bg-white text-slate-600 border-slate-200 hover:border-slate-300">Upload Data</a>
+          <a data-route href="/app/matching" class="app-nav-item block w-full text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition bg-white text-slate-600 border-slate-200 hover:border-slate-300">Matching Engine</a>
+          <a data-route href="/app/settings" class="app-nav-item block w-full text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition bg-white text-slate-600 border-slate-200 hover:border-slate-300">Settings</a>
+        </nav>
+
+        <div class="mt-auto space-y-2">
+          <label for="apiKey" class="text-xs font-medium text-slate-500">API Key</label>
+          <input id="apiKey" type="password" placeholder="Optional" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300" />
+        </div>
+      </aside>
+
+      <main class="flex-1 p-8 lg:p-10 space-y-6">
+        <header class="rounded-xl border border-slate-200 bg-white px-5 py-4 flex items-center justify-between gap-4">
+          <div>
+            <p id="viewLabel" class="text-sm text-slate-500">Dashboard</p>
+            <h2 class="text-3xl font-semibold tracking-tight">Settlement Performance</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="refreshBtn" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Refresh Data</button>
+            <button id="signOutBtn" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Sign Out</button>
+          </div>
+        </header>
+
+        <section id="appViewDashboard" class="app-view space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+            <article class="rounded-xl border border-slate-200 bg-white p-5">
+              <p class="text-sm text-slate-500">Total Invoices</p>
+              <strong id="kpiTotal" class="mt-2 block text-3xl font-semibold">0</strong>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-5">
+              <p class="text-sm text-slate-500">Collected</p>
+              <strong id="kpiCollected" class="mt-2 block text-3xl font-semibold">0</strong>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-5">
+              <p class="text-sm text-slate-500">Outstanding</p>
+              <strong id="kpiOutstanding" class="mt-2 block text-3xl font-semibold">0</strong>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-5">
+              <p class="text-sm text-slate-500">Match Rate</p>
+              <strong id="kpiMatchRate" class="mt-2 block text-3xl font-semibold">0%</strong>
+            </article>
+            <article class="rounded-xl border border-slate-200 bg-white p-5">
+              <p class="text-sm text-slate-500">Avg Confidence</p>
+              <strong id="kpiAvgConfidence" class="mt-2 block text-3xl font-semibold">0%</strong>
+            </article>
+          </div>
+
+          <section class="rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between gap-4 p-4 border-b border-slate-100">
+              <h3 class="text-sm font-semibold">Recent Invoices</h3>
+              <button id="openInvoicesFromDashboard" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">View All</button>
+            </div>
+            <div class="overflow-auto">
+              <table class="w-full min-w-[960px]">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3 text-left">Invoice ID</th>
+                    <th class="px-4 py-3 text-left">Customer</th>
+                    <th class="px-4 py-3 text-left">Amount</th>
+                    <th class="px-4 py-3 text-left">Status</th>
+                    <th class="px-4 py-3 text-left">Confidence</th>
+                    <th class="px-4 py-3 text-left">Paid Date</th>
+                    <th class="px-4 py-3 text-left">Due Date</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="appViewInvoices" class="app-view hidden space-y-4">
+          <section class="rounded-xl border border-slate-200 bg-white p-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
+              <input id="searchInput" type="text" placeholder="Search invoice or customer" class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300" />
+              <select id="statusFilter" class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300">
+                <option value="">All Statuses</option>
+                <option value="PAID">Paid</option>
+                <option value="PARTIAL">Partial</option>
+                <option value="UNPAID">Unpaid</option>
+              </select>
+              <input id="customerFilter" type="text" placeholder="Customer" class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300" />
+              <input id="dateFromFilter" type="date" class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300" />
+              <input id="dateToFilter" type="date" class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300" />
+            </div>
+            <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="text-xs text-slate-500">
+                Confidence (Min %)
+                <input id="confidenceFilter" type="range" min="0" max="100" value="0" class="w-full mt-1" />
+              </label>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+                Min Confidence: <span id="confidenceValue">0%</span>
+              </div>
+              <button id="clearFiltersBtn" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Clear Filters</button>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-slate-200 bg-white overflow-auto">
+            <table class="w-full min-w-[1080px]">
+              <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th class="px-4 py-3 text-left">Invoice ID</th>
+                  <th class="px-4 py-3 text-left">Customer</th>
+                  <th class="px-4 py-3 text-left">Amount</th>
+                  <th class="px-4 py-3 text-left">Status</th>
+                  <th class="px-4 py-3 text-left">Confidence %</th>
+                  <th class="px-4 py-3 text-left">Paid Date</th>
+                  <th class="px-4 py-3 text-left">Due Date</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </section>
+        </section>
+
+        <section id="appViewUpload" class="app-view hidden grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <section class="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+            <h3 class="text-lg font-semibold">Upload Invoices CSV</h3>
+            <p class="text-sm text-slate-500">Upsert invoices into the settlement database.</p>
+            <form id="invoiceForm" class="space-y-3">
+              <input id="invoiceFile" type="file" accept=".csv" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              <button type="submit" class="rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-medium hover:bg-slate-800">Upload Invoices</button>
+            </form>
+          </section>
+          <section class="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+            <h3 class="text-lg font-semibold">Upload Transactions CSV</h3>
+            <p class="text-sm text-slate-500">Ingest bank statement transactions for matching.</p>
+            <form id="txnForm" class="space-y-3">
+              <input id="txnFile" type="file" accept=".csv" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              <button type="submit" class="rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-medium hover:bg-slate-800">Upload Transactions</button>
+            </form>
+          </section>
+        </section>
+
+        <section id="appViewMatching" class="app-view hidden grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <section class="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+            <h3 class="text-lg font-semibold">Run Matching Engine</h3>
+            <p class="text-sm text-slate-500">Execute rule-based reconciliation for invoice settlement status.</p>
+            <form id="matchForm" class="space-y-3">
+              <div>
+                <label for="dateFrom" class="text-xs font-medium text-slate-500">Date From</label>
+                <input id="dateFrom" type="date" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="dateTo" class="text-xs font-medium text-slate-500">Date To</label>
+                <input id="dateTo" type="date" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <button type="submit" class="rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-medium hover:bg-slate-800">Run Matching</button>
+            </form>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Matching Logs</p>
+              <ul id="matchingLogs" class="mt-2 space-y-1 text-xs text-slate-600"></ul>
+            </div>
+          </section>
+          <section class="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+            <h3 class="text-lg font-semibold">Export Settlement CSV</h3>
+            <p class="text-sm text-slate-500">Download filtered settlement results.</p>
+            <form id="exportForm" class="space-y-3">
+              <div>
+                <label for="exportStatusFilter" class="text-xs font-medium text-slate-500">Status</label>
+                <select id="exportStatusFilter" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                  <option value="">All</option>
+                  <option value="PAID">PAID</option>
+                  <option value="PARTIAL">PARTIAL</option>
+                  <option value="UNPAID">UNPAID</option>
+                </select>
+              </div>
+              <div>
+                <label for="exportFrom" class="text-xs font-medium text-slate-500">Date From</label>
+                <input id="exportFrom" type="date" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="exportTo" class="text-xs font-medium text-slate-500">Date To</label>
+                <input id="exportTo" type="date" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <button type="submit" class="rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-medium hover:bg-slate-800">Download CSV</button>
+            </form>
+          </section>
+        </section>
+
+        <section id="appViewSettings" class="app-view hidden">
+          <section class="rounded-xl border border-slate-200 bg-white p-5 space-y-4 max-w-2xl">
+            <h3 class="text-lg font-semibold">Application Settings</h3>
+            <div class="space-y-2">
+              <label for="defaultConfidence" class="text-xs font-medium text-slate-500">Default Confidence Filter (%)</label>
+              <input id="defaultConfidence" type="number" min="0" max="100" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+            </div>
+            <button id="saveSettingsBtn" class="rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-medium hover:bg-slate-800">Save Settings</button>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <aside id="drawer" class="fixed top-0 right-0 h-screen w-full max-w-xl bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 z-30 flex flex-col">
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-lg font-semibold">Invoice Details</h3>
+        <button id="closeDrawer" class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50">Close</button>
+      </div>
+      <pre id="drawerBody" class="m-0 flex-1 overflow-auto p-5 text-xs leading-6 text-slate-700">Select an invoice row to inspect full details.</pre>
+    </aside>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-slate-900 text-white text-sm px-4 py-2 opacity-0 transition-opacity duration-200 z-40">Ready</div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

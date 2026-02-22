@@ -1,0 +1,72 @@
+{
+  "documentType": "invoice",
+  "rootXPath": "/Invoice",
+  "fields": {
+    "supplierCountry": [
+      "/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+    ],
+    "supplierTRN": [
+      "/*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+    ],
+    "buyerCountry": [
+      "/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+    ],
+    "buyerTRN": [
+      "/*/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+    ],
+    "invoiceDate": [
+      "/*/cbc:IssueDate"
+    ],
+    "dueDate": [
+      "/*/cbc:DueDate"
+    ],
+    "paymentTerms": [
+      "/*/cac:PaymentTerms/cbc:Note"
+    ],
+    "shipToCountry": [
+      "/*/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode"
+    ],
+    "deliveryLocation": [
+      "/*/cac:Delivery/cac:DeliveryLocation/cbc:ID"
+    ],
+    "headerTaxCategoryCode": [
+      "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID"
+    ],
+    "headerExemptionCode": [
+      "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+    ],
+    "headerTaxPercent": [
+      "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent"
+    ],
+    "headerTaxableAmount": [
+      "/*/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount"
+    ],
+    "headerTaxAmount": [
+      "/*/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount"
+    ]
+  },
+  "line": {
+    "path": "/*/cac:InvoiceLine",
+    "id": [
+      "cbc:ID"
+    ],
+    "description": [
+      "cac:Item/cbc:Name"
+    ],
+    "declaredCategoryCode": [
+      "cac:Item/cac:ClassifiedTaxCategory/cbc:ID"
+    ],
+    "declaredExemptionCode": [
+      "cac:Item/cac:ClassifiedTaxCategory/cbc:TaxExemptionReasonCode"
+    ],
+    "taxPercent": [
+      "cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"
+    ],
+    "taxableAmount": [
+      "cbc:LineExtensionAmount"
+    ],
+    "taxAmount": [
+      "cac:TaxTotal/cbc:TaxAmount"
+    ]
+  }
+}
