@@ -1,5 +1,15 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { loadValidationCatalog } from "@/src/features/vat-determination/rule-catalog";
+
+const flow = [
+  "Upload & Pre-check",
+  "Parse + Normalize",
+  "Stage 1: PINT-AE Compliance",
+  "Stage 2: Consistency Validation",
+  "Stage 3: Supportability Scoring",
+  "Summary + Detailed Analysis",
+];
 
 const stages = [
   {
@@ -75,22 +85,52 @@ const glossary = [
   ["Confidence label", "High/Medium/Low indicator of evidence quality and contradiction risk."],
 ];
 
-export default function ValidationGuidePage() {
+export default async function ValidationGuidePage() {
+  const catalog = await loadValidationCatalog();
+
   return (
-    <div className="space-y-5">
+    <div className="max-w-full space-y-5 overflow-x-hidden">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Validation Guide</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Plain-language walkthrough of how checks are run in each stage and how to resolve issues.
+          Plain-language and technical walkthrough of how checks run at each stage and how to resolve issues.
         </p>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Workbench Flow Overview</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-2 lg:grid-cols-6">
+            {flow.map((step, idx) => (
+              <div className="rounded-lg border bg-muted/20 p-2 text-xs" key={step}>
+                <p className="font-medium">{idx + 1}</p>
+                <p className="text-muted-foreground">{step}</p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Coverage Snapshot</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-3 text-sm md:grid-cols-4">
+          <div className="rounded-lg border p-3"><p className="text-muted-foreground">Total checks listed</p><p className="text-2xl font-semibold">{catalog.counts.total}</p></div>
+          <div className="rounded-lg border p-3"><p className="text-muted-foreground">Core pipeline checks</p><p className="text-2xl font-semibold">{catalog.counts.pipeline}</p></div>
+          <div className="rounded-lg border p-3"><p className="text-muted-foreground">Rules pack checks</p><p className="text-2xl font-semibold">{catalog.counts.rulesPack}</p></div>
+          <div className="rounded-lg border p-3"><p className="text-muted-foreground">Schematron asserts</p><p className="text-2xl font-semibold">{catalog.counts.schematron}</p></div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
           <CardTitle>How to use this guide</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground">
-          Use this page to understand what each stage checks, why a document passes/warns/fails, and what to fix before re-running determination.
+          This page now lists the complete validation catalog loaded from engine checks, rules pack, and schematron assertions. Use it to trace what is enforced and why outcomes are produced.
         </CardContent>
       </Card>
 
@@ -137,6 +177,73 @@ export default function ValidationGuidePage() {
           </Card>
         ))}
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Detailed Technical Validation Steps (Exhaustive Catalog)</CardTitle>
+        </CardHeader>
+        <CardContent className="min-w-0">
+          <div className="relative w-full overflow-hidden rounded-lg border">
+          <div className="max-h-[70vh] w-full overflow-auto [scrollbar-gutter:stable]">
+          <table className="w-full min-w-[1400px] table-fixed text-sm">
+            <colgroup>
+              <col className="w-[120px]" />
+              <col className="w-[180px]" />
+              <col className="w-[160px]" />
+              <col className="w-[130px]" />
+              <col className="w-[340px]" />
+              <col className="w-[240px]" />
+              <col className="w-[240px]" />
+            </colgroup>
+            <thead className="text-left text-xs uppercase text-muted-foreground">
+              <tr>
+                <th className="sticky top-0 z-30 border-b border-r bg-muted px-3 py-2 whitespace-nowrap md:sticky md:left-0">Source</th>
+                <th className="sticky top-0 z-30 border-b border-r bg-muted px-3 py-2 whitespace-nowrap md:sticky md:left-[120px]">Stage</th>
+                <th className="sticky top-0 z-30 border-b border-r bg-muted px-3 py-2 whitespace-nowrap md:sticky md:left-[300px]">Rule ID</th>
+                <th className="sticky top-0 z-20 border-b bg-muted px-3 py-2 whitespace-nowrap">Severity</th>
+                <th className="sticky top-0 z-20 border-b bg-muted px-3 py-2 whitespace-nowrap">Validation logic</th>
+                <th className="sticky top-0 z-20 border-b bg-muted px-3 py-2 whitespace-nowrap">Pass condition</th>
+                <th className="sticky top-0 z-20 border-b bg-muted px-3 py-2 whitespace-nowrap">Fail condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              {catalog.allRules.map((rule) => (
+                <tr className="border-t" key={`${rule.source}-${rule.ruleId}`}>
+                  <td className="z-10 border-r bg-card px-3 py-2 align-top md:sticky md:left-0">{rule.source}</td>
+                  <td className="z-10 border-r bg-card px-3 py-2 align-top md:sticky md:left-[120px]">{rule.stage}</td>
+                  <td className="z-10 border-r bg-card px-3 py-2 font-mono text-xs align-top md:sticky md:left-[300px]">{rule.ruleId}</td>
+                  <td className="px-3 py-2 align-top whitespace-nowrap">{rule.severity}</td>
+                  <td className="px-3 py-2 align-top">{rule.validationLogic}</td>
+                  <td className="px-3 py-2 text-emerald-700 align-top">{rule.passCondition}</td>
+                  <td className="px-3 py-2 text-rose-700 align-top">{rule.failCondition}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Scoring + Confidence Method</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-3 text-sm md:grid-cols-3">
+          <div className="rounded-lg border p-3">
+            <p className="font-medium">Penalty model</p>
+            <p className="text-muted-foreground">Score starts at 100. Critical: -25, Major: -10, Minor: -3. Final score is clamped between 0 and 100.</p>
+          </div>
+          <div className="rounded-lg border p-3">
+            <p className="font-medium">Confidence bands</p>
+            <p className="text-muted-foreground">High: 85-100, Medium: 60-84, Low: below 60. Confidence also reflects evidence completeness.</p>
+          </div>
+          <div className="rounded-lg border p-3">
+            <p className="font-medium">User interpretation</p>
+            <p className="text-muted-foreground">High does not replace tax judgment. It indicates the payload supports declared treatment with fewer contradictions.</p>
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

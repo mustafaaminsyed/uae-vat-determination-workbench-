@@ -44,6 +44,21 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+Stable local boot (prevents stale CSS/chunk mismatches):
+
+```bash
+cd frontend
+npm run start:stable
+```
+
+This command clears `.next`, rebuilds, and starts production mode on port `3000`.
+
+If you see an unstyled page:
+
+1. Stop server
+2. Run `npm run start:stable`
+3. Hard refresh browser (`Ctrl+F5`)
+
 ## Logo
 
 The UI loads logo from:

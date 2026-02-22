@@ -12,4 +12,5 @@ export {
   splitCsvLine,
   validateCsvSchema,
 } from "@/src/features/vat-determination/csv-schema";
+export { loadValidationCatalog } from "@/src/features/vat-determination/rule-catalog";
 export { adaptWorkbenchResponse, adaptLineResults, hasLineResults } from "@/src/features/vat-determination/ui-adapter";
