@@ -6,6 +6,7 @@ vat-workbench/node_modules/
 # Builds
 .next/
 frontend/.next/
+frontend/.next-runtime/
 vat-workbench/.next/
 dist/
 build/

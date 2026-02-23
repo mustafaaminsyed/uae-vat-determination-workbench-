@@ -51,7 +51,9 @@ cd frontend
 npm run start:stable
 ```
 
-This command clears `.next`, rebuilds, and starts production mode on port `3000`.
+This command clears `.next-runtime`, rebuilds, and starts production mode on port `3000`.
+It uses an isolated runtime dist directory (`.next-runtime`) so normal `npm run build`
+operations do not invalidate currently served CSS/JS hashes.
 
 If you see an unstyled page:
 
